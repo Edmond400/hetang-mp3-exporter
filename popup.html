@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>荷塘雨课堂回放导出 MP3</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <div class="logo">♫</div>
+      <div>
+        <div class="brand-title">荷塘雨课堂回放导出 MP3</div>
+        <div class="brand-sub" id="tab-status">正在检测当前标签页...</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <section id="yuketang-panel" class="section">
+      <div class="tabs">
+        <button id="tab-single" class="tab-btn active">当前回放</button>
+        <button id="tab-course" class="tab-btn">整门课批量</button>
+      </div>
+
+      <!-- 单节回放 -->
+      <div id="view-single" class="section">
+        <div class="field">
+          <label for="filename-input">导出文件名（自动识别课次标题）</label>
+          <input id="filename-input" type="text" placeholder="荷塘雨课堂回放" />
+        </div>
+
+        <div class="row-between">
+          <label for="bitrate-select" class="label-inline">转码码率（直链 MP3 原样下载）</label>
+          <select id="bitrate-select">
+            <option value="64">64 kbps</option>
+            <option value="128" selected>128 kbps（推荐）</option>
+            <option value="192">192 kbps</option>
+          </select>
+        </div>
+
+        <div id="progress-box" class="progress-box hidden">
+          <div id="progress-text" class="progress-text"></div>
+          <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+        </div>
+
+        <div class="toolbar">
+          <button id="btn-probe" class="btn-secondary">重新嗅探</button>
+          <button id="btn-play" class="btn-secondary">静音试播捕获</button>
+          <button id="btn-clear" class="btn-secondary">清空</button>
+        </div>
+
+        <div id="tracks-container" class="tracks-container"></div>
+      </div>
+
+      <!-- 整门课批量 -->
+      <div id="view-course" class="section hidden">
+        <div class="field">
+          <label for="folder-input">保存子文件夹（位于 Chrome 下载目录内）</label>
+          <input id="folder-input" type="text" placeholder="自动识别课程名称..." />
+        </div>
+
+        <div id="batch-progress-box" class="progress-box hidden">
+          <div id="batch-progress-text" class="progress-text"></div>
+          <div class="progress-track"><div id="batch-progress-fill" class="progress-fill"></div></div>
+        </div>
+
+        <div class="toolbar">
+          <button id="btn-scan-course" class="btn-secondary">扫描整门课</button>
+          <button id="btn-batch-start" class="btn-primary flex-grow">一键导出整门课 MP3</button>
+          <button id="btn-batch-stop" class="btn-danger flex-grow hidden">停止导出</button>
+        </div>
+
+        <div id="batch-tools" class="batch-tools hidden">
+          <span id="batch-summary"></span>
+          <div class="link-btns">
+            <button id="btn-select-all" class="link-btn">全选</button>
+            <button id="btn-select-none" class="link-btn">全不选</button>
+          </div>
+        </div>
+
+        <div id="lessons-container" class="lessons-container"></div>
+      </div>
+    </section>
+
+    <section id="not-yuketang-panel" class="section hidden">
+      <div class="empty-card">
+        当前标签页不是雨课堂页面。<br />
+        请先打开 <code>pro.yuketang.cn</code> 的课程页或课堂回放页面，扩展即可嗅探单节或整门课音频。
+      </div>
+    </section>
+
+    <details class="manual-box">
+      <summary>手动粘贴 MP3 / M3U8 / M4A 链接转 MP3</summary>
+      <div class="manual-body">
+        <input id="manual-url" type="url" placeholder="粘贴 https://... (.mp3 / .m3u8 / .m4a / .mp4)" />
+        <button id="btn-manual-export" class="btn-primary">转换并导出 MP3</button>
+      </div>
+    </details>
+
+    <div id="popup-toast" class="toast"></div>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>
